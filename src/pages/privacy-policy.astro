@@ -1,0 +1,30 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import { siteConfig } from '../config/siteConfig.js';
+const emailHref = `mailto:${siteConfig.contact.email}`;
+---
+<MainLayout title={`Privacy Policy | ${siteConfig.businessName}`} description={`Learn how ${siteConfig.businessName} handles information you choose to share through an enquiry.`} canonical="/privacy-policy" showFloat={false}>
+  <Navbar />
+  <main id="main-content" class="policy-page container">
+    <span class="eyebrow">Your information</span>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: {siteConfig.privacyLastUpdated}</p>
+    <p>This policy explains how {siteConfig.businessName} handles information you choose to share through the enquiry form.</p>
+    <h2>Information you provide</h2>
+    <p>The enquiry form asks for your name, mobile number, insurance category and an optional message about your requirements.</p>
+    <h2>How your information is used</h2>
+    <p>These details help us respond to your enquiry and provide insurance guidance. The form does not store information on this website. When you submit the form, it prepares a message and opens WhatsApp. Your details are passed to WhatsApp only if you choose to send that message. WhatsApp’s own privacy policy applies to information you send there.</p>
+    <h2>Sharing and marketing</h2>
+    <p>Your enquiry details are not sold or shared for marketing purposes.</p>
+    <h2>Your choices</h2>
+    <p>You can request access to, correction of, or deletion of information you have shared with us. Contact {siteConfig.businessName} at <a href={emailHref}>{siteConfig.contact.email}</a> or by phone at <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}>{siteConfig.contact.phone}</a>.</p>
+    <h2>Questions</h2>
+    <p>For privacy questions or requests, please contact {siteConfig.advisor.name} using the details above.</p>
+    <!-- TODO: Advisor should have this policy reviewed for compliance with India's Digital Personal Data Protection Act. -->
+    <p class="review-note"><strong>Review before launch:</strong> This policy should be reviewed by the advisor for compliance with India’s Digital Personal Data Protection Act.</p>
+  </main>
+</MainLayout>
+<style>
+  .policy-page { max-width:820px;padding-block:4rem; }.policy-page h1 { margin:.75rem 0 .5rem;color:var(--color-primary);font-size:clamp(2rem,5vw,3rem);line-height:1.2;letter-spacing:-.03em; }.policy-page h2 { margin:2rem 0 .5rem;color:var(--color-primary);font-size:1.25rem; }.policy-page p { color:var(--color-text-muted);overflow-wrap:anywhere; }.policy-page .updated { font-size:.875rem; }.review-note { margin-top:2rem;padding:1rem;border-radius:.75rem;background:var(--color-surface-alt); }
+</style>

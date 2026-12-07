@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+const { service } = Astro.props;
+const detailsId = `details-${service.id}`;
+---
+<article class="service-card card">
+  <div class="service-icon"><Icon name={service.icon} size={28} /></div>
+  <h3>{service.title}</h3>
+  <p>{service.shortDescription}</p>
+  <div class="service-actions">
+    <button class="learn-more" type="button" aria-expanded="false" aria-controls={detailsId}>Learn more <span aria-hidden="true">+</span></button>
+    <a class="enquire-link" href="#enquiry" data-category={service.category} data-service={service.title}>Enquire now <Icon name="arrow" size={18} /></a>
+  </div>
+  <div class="service-details" id={detailsId} hidden>
+    <ul>{service.details.map((detail) => <li>{detail}</li>)}</ul>
+  </div>
+</article>
+<style>
+  .service-card { display:flex; flex-direction:column; min-height:270px; padding:1.5rem; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .service-icon { width:52px;height:52px;display:grid;place-items:center;border-radius:1rem;color:var(--color-primary);background:var(--color-accent-soft); }
+  h3 { margin:1rem 0 .5rem; color:var(--color-text);font-size:1.25rem;line-height:1.4;font-weight:600; }
+  p { margin:0;color:var(--color-text-muted); }
+  .service-actions { display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:auto;padding-top:1.25rem; }
+  .learn-more { padding:.5rem 0;border:0;background:none;color:var(--color-secondary);font-weight:600;cursor:pointer; }
+  .enquire-link { display:inline-flex;min-height:44px;align-items:center;gap:.3rem;font-weight:600;text-decoration:none; }
+  .service-details { padding-top:.75rem;color:var(--color-text-muted);font-size:.875rem; }
+  .service-details ul { margin:0;padding-left:1.25rem; }
+  @media (prefers-reduced-motion:no-preference) { .service-card:hover { transform:translateY(-2px);border-color:var(--color-secondary);box-shadow:var(--shadow-2); } }
+</style>
