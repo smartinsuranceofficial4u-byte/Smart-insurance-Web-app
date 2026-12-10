@@ -5,8 +5,8 @@ import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import { buildWhatsAppUrl } from '../utils/whatsapp.js';
 const { title = `${siteConfig.businessName} | ${siteConfig.tagline}`, description = siteConfig.description, canonical = '/', showFloat = true } = Astro.props;
-const canonicalUrl = new URL(canonical, siteConfig.siteUrl).toString();
-const ogImage = new URL(siteConfig.social.ogImage, siteConfig.siteUrl).toString();
+const canonicalUrl = siteConfig.siteUrl ? new URL(canonical, siteConfig.siteUrl).toString() : undefined;
+const ogImage = siteConfig.siteUrl ? new URL(siteConfig.social.ogImage, siteConfig.siteUrl).toString() : undefined;
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -16,24 +16,24 @@ const ogImage = new URL(siteConfig.social.ogImage, siteConfig.siteUrl).toString(
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#0b3060" />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImage} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org', '@type': 'InsuranceAgency', name: siteConfig.businessName,
-      url: siteConfig.siteUrl, description: siteConfig.description,
-      ...(siteConfig.contact.phone.includes('X') ? {} : { telephone: siteConfig.contact.phone }),
-      ...(siteConfig.contact.email.includes('example.com') ? {} : { email: siteConfig.contact.email }),
-      ...(siteConfig.contact.address.includes('[') ? {} : { address: siteConfig.contact.address }),
+      ...(siteConfig.siteUrl ? { url: siteConfig.siteUrl } : {}), description: siteConfig.description,
+      ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),
+      ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
+      ...(siteConfig.contact.address ? { address: siteConfig.contact.address } : {}),
     })} />
     <!-- Future dark mode hook: set data-theme before paint from localStorage / prefers-color-scheme. -->
   </head>

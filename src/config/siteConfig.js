@@ -1,5 +1,5 @@
 export const siteConfig = {
-  siteUrl: 'https://www.example.com',
+  siteUrl: '',
   businessName: 'Smart Insurance',
   tagline: 'Health & Vehicle Insurance Guidance',
   description: 'Personalised assistance in choosing health and vehicle insurance solutions for you and your family.',
@@ -14,7 +14,7 @@ export const siteConfig = {
     whatsappNumber: '919292289847',
     phone: '+91 97471 44011',
     email: 'smartinsuranceofficial4u@gmail.com',
-    address: '[Business address]',
+    address: '',
     mapsUrl: '',
     hours: '',
   },

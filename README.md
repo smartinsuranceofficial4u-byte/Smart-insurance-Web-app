@@ -17,11 +17,11 @@ npm run preview
 
 ## Update business information
 
-Edit `src/config/siteConfig.js` for the site URL, advisor details, phone, WhatsApp number, email, address, office hours and privacy policy date. Replace all bracketed and example values before launch. The WhatsApp number is configured only there.
+Edit `src/config/siteConfig.js` for the public site URL, advisor details, phone, WhatsApp number, email, Instagram handle and privacy policy date. Leave `siteUrl` empty until the public domain is known; canonical URLs and sitemap references are omitted while it is empty. The WhatsApp number is configured only there.
 
 ## Logo and images
 
-The logo component uses the supplied SVG inline, removes its white canvas, and maps the main navy artwork to `currentColor` so it follows the theme token. The corresponding cropped files are in `public/images/logo/` and `public/favicon.svg`. Hero artwork is a CSS illustration; update it or replace it with appropriately licensed imagery. `public/images/og-image.svg` is a starter social preview asset.
+The logo component uses the supplied SVG inline, removes its white canvas, and maps the main navy artwork to `currentColor` so it follows the theme token. The corresponding cropped files are in `public/images/logo/` and `public/favicon.svg`. Hero artwork is a CSS illustration. The social preview graphic is `public/images/og-image.svg`.
 
 ## Add a service
 
@@ -40,9 +40,8 @@ Dark tokens are prepared in `src/styles/tokens.css`. Review their contrast, then
 
 ## Before going live
 
-- [ ] Replace the WhatsApp number with the real country-code-plus-number value.
-- [ ] Set the production site URL and deploy sitemap/robots settings.
-- [ ] Confirm the advisor details, insurer references, supplied profile photo and any optional registration information.
-- [ ] Replace starter illustrations and the social preview with approved imagery.
+- [ ] Set the production site URL and deploy sitemap/robots settings once the public domain is known.
+- [ ] Have the privacy policy reviewed for compliance with India’s Digital Personal Data Protection Act.
+- [ ] Test on a real phone that WhatsApp opens with the pre-filled message and that Send completes it.
 - [ ] Have the privacy policy reviewed for India’s Digital Personal Data Protection Act.
 - [ ] Test on a real phone that WhatsApp opens with the pre-filled message and that Send completes it.
