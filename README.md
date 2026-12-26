@@ -38,10 +38,3 @@ Dark tokens are prepared in `src/styles/tokens.css`. Review their contrast, then
 - **Cloudflare Pages:** build command `npm run build`, output directory `dist`.
 - **GitHub Pages:** set `site` to the public origin and configure Astro `base` if deploying to a repository subpath; build `dist` and publish it with Pages.
 
-## Before going live
-
-- [ ] Set the production site URL and deploy sitemap/robots settings once the public domain is known.
-- [ ] Have the privacy policy reviewed for compliance with India’s Digital Personal Data Protection Act.
-- [ ] Test on a real phone that WhatsApp opens with the pre-filled message and that Send completes it.
-- [ ] Have the privacy policy reviewed for India’s Digital Personal Data Protection Act.
-- [ ] Test on a real phone that WhatsApp opens with the pre-filled message and that Send completes it.
